@@ -34,6 +34,19 @@ return {
     { "<leader>fk", function() Snacks.picker.keymaps() end, desc = "Picker [K]eymaps", mode = "n" },
     { "<leader>ft", function() Snacks.picker.jumps() end, desc = "Picker [T]ag stack (jumplist)", mode = "n" },
     { "<leader>fW", function() Snacks.picker.grep_word() end, desc = "Picker current [W]ord", mode = "n" },
+    
+    -- Open the GitHub Copilot CLI in a docked bottom split terminal
+    { "<leader>ct", function()
+        Snacks.terminal.toggle("copilot", {
+          win = {
+            position = "left", -- Locks it to the bottom
+            width = 0.5,        -- Spans 40% of screen width 
+          }
+        })
+      end,
+    
+      desc = "Toggle [C]odeCompanion [T]erminal (CLI) docked"
+    },
 
     -- Standard Terminal Toggles
     { "<leader>tf", function() Snacks.terminal.toggle(nil, { win = { position = "float" } }) end, desc = "Toggle [F]loating terminal" },
