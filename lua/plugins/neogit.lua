@@ -6,7 +6,7 @@ return {
     'dlyongemallo/diffview-plus.nvim', -- optional - Diff integration
 
     -- Only one of these is needed.
-    'nvim-telescope/telescope.nvim', -- optional
+    'folke/snacks.nvim', -- optional (picker integration)
     --'ibhagwan/fzf-lua',              -- optional
     --'echasnovski/mini.pick',         -- optional
   },

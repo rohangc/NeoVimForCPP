@@ -32,7 +32,7 @@ A simple, efficient and effective [Neovim](https://neovim.io) customization mean
              * For some reason, the Treesiter plugin cannot find standard C/C++ header files with the LLVM Clang installation ([read this](https://clangd.llvm.org/troubleshooting#cant-find-standard-library-headers-map-stdioh-etc)).
              * Hence, install [Microsoft Visual Studio](https://visualstudio.microsoft.com) (even the free "Community Edition" will suffice).
              * There is no need to add 'cl.exe' to the 'PATH' environment variable. Treesitter somehow seems to find the header files it needs from the VS installation directory.
-   1. For the [Telescope](https://github.com/nvim-telescope/telescope.nvim) plugin:
+   1. For the [snacks.nvim](https://github.com/folke/snacks.nvim) picker:
         1. [RipGrep](https://github.com/BurntSushi/ripgrep).
            * On Windows, enter command:
              ```bash

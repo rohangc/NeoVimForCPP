@@ -2,7 +2,7 @@ return {
     -- Main LSP Configuration
     'neovim/nvim-lspconfig',
     dependencies = {
-      'nvim-telescope/telescope.nvim',
+      'folke/snacks.nvim', -- pickers used by the LSP keymaps below
       -- Automatically install LSPs and related tools to stdpath for Neovim
       -- Mason must be loaded before its dependents so we need to set it up here.
       -- NOTE: `opts = {}` is the same as calling `require('mason').setup({})`
@@ -22,6 +22,12 @@ return {
       'saghen/blink.cmp',
     },
     config = function()
+      -- Snacks' call-hierarchy picker (LSP incoming/outgoing calls) calls a global `wrap` that
+      -- upstream never defines. Provide it, pointing at the real helper. Remove once snacks is fixed.
+      _G.wrap = _G.wrap or function(client)
+        return Snacks.util.lsp.wrap(client)
+      end
+
       -- Brief aside: **What is LSP?**
       --
       -- LSP is an initialism you've probably heard, but might not understand what it is.
@@ -67,34 +73,29 @@ return {
           -- Jump to the definition of the word under your cursor.
           --  This is where a variable was first declared, or where a function is defined, etc.
           --  To jump back, press <C-t>.
-          --map('gd', require('telescope.builtin').lsp_definitions, '[G]oto [D]efinition')
           map('<leader>gd', vim.lsp.buf.definition, '[G]oto [D]efinition')
 
           -- Find references for the word under your cursor.
-          --map('gr', require('telescope.builtin').lsp_references, '[G]oto [R]eferences')
           map('<leader>gr', vim.lsp.buf.references, '[G]oto [R]eferences')
 
           -- Jump to the implementation of the word under your cursor.
           --  Useful when your language has ways of declaring types without an actual implementation.
-          --map('gI', require('telescope.builtin').lsp_implementations, '[G]oto [I]mplementation')
           map('<leader>gI', vim.lsp.buf.implementation, '[G]oto [I]mplementation')
 
           -- Jump to the type of the word under your cursor.
           --  Useful when you're not sure what type a variable is and you want to see
           --  the definition of its *type*, not where it was *defined*.
-          map('<leader>fD', require('telescope.builtin').lsp_type_definitions, 'Telescope type [D]efinition')
-          map('<leader>fI', require('telescope.builtin').lsp_implementations, 'Telescope [I]mplementations')
-          map('<leader>fi', require('telescope.builtin').lsp_incoming_calls, 'Telescope [I]ncoming calls')
-          map('<leader>fo', require('telescope.builtin').lsp_outgoing_calls, 'Telescope [O]utgoing calls')
-          map('<leader>fr', require('telescope.builtin').lsp_references, 'Telescope [R]eferences')
+          map('<leader>fD', Snacks.picker.lsp_type_definitions, 'Picker type [D]efinition')
+          map('<leader>fI', Snacks.picker.lsp_implementations, 'Picker [I]mplementations')
+          map('<leader>fi', Snacks.picker.lsp_incoming_calls, 'Picker [I]ncoming calls')
+          map('<leader>fo', Snacks.picker.lsp_outgoing_calls, 'Picker [O]utgoing calls')
+          map('<leader>fr', Snacks.picker.lsp_references, 'Picker [R]eferences')
           -- Fuzzy find all the symbols in your current document.
           --  Symbols are things like variables, functions, types, etc.
-          --map('<leader>ds', require('telescope.builtin').lsp_document_symbols, '[D]ocument [S]ymbols')
-          map('<leader>fs', require('telescope.builtin').lsp_document_symbols, 'Telescope document [S]ymbols')
+          map('<leader>fs', Snacks.picker.lsp_symbols, 'Picker document [S]ymbols')
           -- Fuzzy find all the symbols in your current workspace.
           --  Similar to document symbols, except searches over your entire project.
-          --map('<leader>ws', require('telescope.builtin').lsp_dynamic_workspace_symbols, '[W]orkspace [S]ymbols')
-          map('<leader>fw', require('telescope.builtin').lsp_dynamic_workspace_symbols, 'Telescope [W]orkspace symbols')
+          map('<leader>fw', Snacks.picker.lsp_workspace_symbols, 'Picker [W]orkspace symbols')
 
           -- Rename the variable under your cursor.
           --  Most Language Servers support renaming across files, etc.

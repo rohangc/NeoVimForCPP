@@ -9,7 +9,14 @@ return {
     indent = { enabled = false },
     input = { enabled = true },
     notifier = { enabled = true },
-    picker = { enabled = false }, -- Kept disabled for Telescope
+    picker = {
+      enabled = true,
+      -- Telescope-style horizontal layout: results left, preview right, prompt at the bottom
+      layout = {
+        preset = "telescope",
+        layout = { width = 0.95, height = 0.95 },
+      },
+    },
     quickfile = { enabled = true },
     scope = { enabled = true },
     scroll = { enabled = true },
@@ -18,6 +25,16 @@ return {
     words = { enabled = true },
   },
   keys = {
+    -- Pickers (formerly Telescope, same <leader>f* keys)
+    { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Picker [B]uffers", mode = "n" },
+    { "<leader>fd", function() Snacks.picker.diagnostics() end, desc = "Picker [D]iagnostics", mode = "n" },
+    { "<leader>ff", function() Snacks.picker.files() end, desc = "Picker [F]iles", mode = "n" },
+    { "<leader>fg", function() Snacks.picker.grep() end, desc = "Picker live [G]rep", mode = "n" },
+    { "<leader>fh", function() Snacks.picker.help() end, desc = "Picker [H]elp tags", mode = "n" },
+    { "<leader>fk", function() Snacks.picker.keymaps() end, desc = "Picker [K]eymaps", mode = "n" },
+    { "<leader>ft", function() Snacks.picker.jumps() end, desc = "Picker [T]ag stack (jumplist)", mode = "n" },
+    { "<leader>fW", function() Snacks.picker.grep_word() end, desc = "Picker current [W]ord", mode = "n" },
+
     -- Standard Terminal Toggles
     { "<leader>tf", function() Snacks.terminal.toggle(nil, { win = { position = "float" } }) end, desc = "Toggle [F]loating terminal" },
     { "<leader>tl", function() Snacks.terminal.toggle(nil, { win = { position = "left", width=0.5 } }) end, desc = "Toggle docked terminal - [L]eft" },
