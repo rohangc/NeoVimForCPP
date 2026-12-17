@@ -24,7 +24,7 @@ A simple, efficient and effective [Neovim](https://neovim.io) customization mean
       ```
    1. [Clangd-mcp-server](https://github.com/felipeerias/clangd-mcp-server).
       1. Right now, this package cannot be installed via npm (and hence, we cannot automatically install it within Neovim).
-      2. Until this package becomes available via npm, install it manually by executing commands:
+      2. Until this package becomes available via npm, install it manually by executing commands in a directory where you want the MCP server to be installed:
          ```bash
          git clone https://github.com/felipeerias/clangd-mcp-server.git
          cd clangd-mcp-server
